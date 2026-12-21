@@ -1,0 +1,14 @@
+/ip firewall filter
+add chain=forward protocol=tcp dst-port=443 tls-host=*.facebook.com action=drop comment="Block Facebook"
+add chain=forward protocol=tcp dst-port=443 tls-host=*.fbcdn.net action=drop comment="Block Facebook CDN"
+add chain=forward protocol=tcp dst-port=443 tls-host=*.messenger.com action=drop comment="Block Messenger"
+
+/ip firewall address-list
+add list=BlockFB address=facebook.com
+add list=BlockFB address=www.facebook.com
+add list=BlockFB address=m.facebook.com
+add list=BlockFB address=graph.facebook.com
+add list=BlockFB address=fbcdn.net
+
+/ip firewall filter
+add chain=forward protocol=udp dst-port=443 dst-address-list=BlockFB action=drop comment="Block FB QUIC"
